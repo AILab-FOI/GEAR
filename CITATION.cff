@@ -1,0 +1,29 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: GEAR
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Bogdan
+    family-names: Okreša Đurić
+    name-suffix: PhD
+    email: dokresa@foi.unizg.hr
+    affiliation: >-
+      University of Zagreb Faculty of Organization and
+      Informatics
+    orcid: 'https://orcid.org/0000-0001-5653-6646'
+repository-code: 'https://github.com/AILab-FOI/GEAR'
+abstract: >-
+  GEAR (Gamified Emergent Agent Relations) is a multiagent
+  system inspired by the recipeWorld model
+keywords:
+  - multi-agent systems
+  - agents
+  - artificial agents
+license: MIT
+commit: 7a46122
+date-released: '2025-06-15'
