@@ -274,7 +274,7 @@ class QualityFocus(GamificationTechnique):
                 
                 # Increase duration (better quality takes more time)
                 if hasattr(proposal, "duration") and proposal.duration is not None:
-                    duration_increase = proposal.duration * quality_factor
+                    duration_increase = round(proposal.duration * quality_factor, 2)
                     proposal.duration = proposal.duration + duration_increase
                     logger.info(f"[{self.name}] Increased duration by {duration_increase:.2f} for {agent.jid}")
             except:
@@ -362,7 +362,7 @@ class PriceOptimizer(GamificationTechnique):
                 # Apply a small efficiency bonus to duration
                 if hasattr(proposal, "duration") and proposal.duration is not None:
                     efficiency_bonus = 0.1 * combined_compatibility * self.effect_strength
-                    proposal.duration = max(1, proposal.duration * (1 - efficiency_bonus))
+                    proposal.duration = round(max(1, proposal.duration * (1 - efficiency_bonus)), 2)
                     logger.info(f"[{self.name}] Efficiency bonus applied by {agent.jid}")
         
         context["proposal"] = proposal
