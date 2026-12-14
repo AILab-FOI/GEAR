@@ -357,7 +357,7 @@ stateDiagram-v2
     perform --> idle: Service complete
 ```
 
-# Acknowledgements
+## Acknowledgements
 
 This work is a part of the [MAGO](https://github.com/AILab-FOI/MAGO) project.
 
