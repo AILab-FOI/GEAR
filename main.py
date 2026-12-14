@@ -6,49 +6,25 @@ from agents.service_consumer_agent import ServiceConsumerAgent
 
 from utils.service import Service
 import utils.personality_profiles as personality_profiles
+from utils.simulation_config import set_up_simulation_config
 
 
 async def main(simulation_timeout=None):
-    # Example provider services
-    provider1_services = [Service("A", 10, 3), Service("B", 15, 5)]
-    provider2_services = [Service("A", 8, 4), Service("C", 20, 2)]
+    # Test example configuration
+    simulation_config = set_up_simulation_config()
 
-    providers = []
-
-    providers.append(
-        ServiceProviderAgent(
-            "provider1@localhost",
-            "password",
-            provider1_services,
-            personality={
-                "personality profile": personality_profiles.anti_gamification
-            },
-        )
-    )
-    providers.append(
-        ServiceProviderAgent(
-            "provider2@localhost",
-            "password",
-            provider2_services,
-            personality={"personality profile": personality_profiles.creative_innovator},
-        )
-    )
-
-    for provider_agent in providers:
+    for provider_agent in simulation_config.get("provider_agents", []):
         await provider_agent.start(auto_register=True)
 
     await asyncio.sleep(2)
-
-    consumer = ServiceConsumerAgent(
-        "consumer1@localhost",
-        "password",
-        providers={provider.jid: {"services": None} for provider in providers},
-    )
-    await consumer.start(auto_register=True)
+    
+    for consumer_agent in simulation_config.get("consumer_agents", []):
+        await consumer_agent.start(auto_register=True)
 
     # Keep agents running for up to simulation_timeout seconds
     counter = 0
-    while not consumer.main_FSM_behaviour.is_killed():
+    while any([consumer_agent.is_alive() for consumer_agent in simulation_config.get("consumer_agents", [])]):
+        print(f"Simulation running... {counter} seconds elapsed. Some agents are still alive: {[consumer_agent.jid for consumer_agent in simulation_config.get('consumer_agents', []) if consumer_agent.is_alive()]}")
         try:
             await asyncio.sleep(1)
             counter += 1
@@ -57,8 +33,10 @@ async def main(simulation_timeout=None):
         except KeyboardInterrupt:
             break
 
-    await consumer.stop()
-    for provider_agent in providers:
+    for consumer_agent in simulation_config.get("consumer_agents", []):
+        if consumer_agent.is_alive():
+            await consumer_agent.stop()
+    for provider_agent in simulation_config.get("provider_agents", []):
         await provider_agent.stop()
 
 
@@ -66,7 +44,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run the GEAR multiagent system.")
     parser.add_argument("--nologs", action="store_true", help="Disable logging.")
     parser.add_argument("--debug", action="store_true", help="Enable debug mode.")
-    parser.add_argument("--timeout", type=int, default=120, help="Timeout in seconds.")
+    parser.add_argument("--timeout", type=int, default=120, help="Timeout in seconds. Default is 120 seconds.")
     args = parser.parse_args()
     if args.nologs:
         import logging
