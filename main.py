@@ -1,11 +1,6 @@
 import asyncio
 import argparse
 
-from agents.service_provider_agent import ServiceProviderAgent
-from agents.service_consumer_agent import ServiceConsumerAgent
-
-from utils.service import Service
-import utils.personality_profiles as personality_profiles
 from utils.simulation_config import set_up_simulation_config
 
 
