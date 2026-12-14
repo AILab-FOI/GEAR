@@ -322,7 +322,8 @@ class LookForNewProvider(State):
     async def run(self):
         # Logic to find a new provider
         if self.providers == self.agent.providers:
-            self.kill()
+            # self.kill()
+            await self.agent.stop()
         else:
             self.set_next_state("Tender")
 
@@ -407,7 +408,8 @@ class CompleteRecipe(State):
             self.set_next_state("Idle")
         else:
             logger.info(f"[Consumer {self.agent.jid}] All recipes completed. Exiting.")
-            self.kill()
+            # self.kill()
+            await self.agent.stop()
 
 
 def setup_FSM():
